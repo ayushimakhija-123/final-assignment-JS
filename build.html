@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven Brew Cafe — Build Your Drink</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <a href="index.html" style="display:flex;align-items:center;gap:0.5rem;text-decoration:none;">
+          <span class="logo-icon">☕</span>
+          <span class="logo-text">Haven Brew</span>
+        </a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" onclick="this.classList.toggle('open'); document.querySelector('nav').classList.toggle('open');">
+        <span></span><span></span><span></span>
+      </button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="build.html" class="active">Build Your Drink</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+ 
+  <main>
+    <div class="page-banner">
+      <h1>Build Your Drink</h1>
+      <p>Every cup, exactly how you like it</p>
+    </div>
+ 
+    <div class="build-page-wrap">
+      <div class="build-steps">
+ 
+        <!-- Step 1: Base -->
+        <div class="build-step" style="animation-delay:0.05s">
+          <h3><span class="step-num">1</span> Choose Your Base</h3>
+          <div class="option-grid" id="base">
+            <button class="option-btn" data-val="Espresso" data-price="0">Espresso</button>
+            <button class="option-btn" data-val="Matcha" data-price="0.50">Matcha</button>
+            <button class="option-btn" data-val="Black Tea" data-price="0">Black Tea</button>
+            <button class="option-btn" data-val="Chamomile Tea" data-price="0">Chamomile Tea</button>
+            <button class="option-btn" data-val="Cold Brew" data-price="0.75">Cold Brew</button>
+          </div>
+        </div>
+ 
+        <!-- Step 2: Milk -->
+        <div class="build-step" style="animation-delay:0.1s">
+          <h3><span class="step-num">2</span> Pick Your Milk</h3>
+          <div class="option-grid" id="milk">
+            <button class="option-btn" data-val="Whole Milk" data-price="0">Whole Milk</button>
+            <button class="option-btn" data-val="Oat Milk" data-price="0.75">Oat Milk</button>
+            <button class="option-btn" data-val="Almond Milk" data-price="0.75">Almond Milk</button>
+            <button class="option-btn" data-val="Soy Milk" data-price="0.75">Soy Milk</button>
+            <button class="option-btn" data-val="No Milk" data-price="0">No Milk</button>
+          </div>
+        </div>
+ 
+        <!-- Step 3: Flavor -->
+        <div class="build-step" style="animation-delay:0.15s">
+          <h3><span class="step-num">3</span> Add a Flavor</h3>
+          <div class="option-grid" id="flavor">
+            <button class="option-btn" data-val="No Flavor" data-price="0">No Flavor</button>
+            <button class="option-btn" data-val="Vanilla" data-price="0.50">Vanilla</button>
+            <button class="option-btn" data-val="Caramel" data-price="0.50">Caramel</button>
+            <button class="option-btn" data-val="Hazelnut" data-price="0.50">Hazelnut</button>
+            <button class="option-btn" data-val="Lavender" data-price="0.50">Lavender</button>
+            <button class="option-btn" data-val="Brown Sugar" data-price="0.50">Brown Sugar</button>
+          </div>
+        </div>
+ 
+        <!-- Step 4: Temperature -->
+        <div class="build-step" style="animation-delay:0.2s">
+          <h3><span class="step-num">4</span> Hot or Iced?</h3>
+          <div class="option-grid" id="temp">
+            <button class="option-btn" data-val="Hot" data-price="0">🔥 Hot</button>
+            <button class="option-btn" data-val="Iced" data-price="0">🧊 Iced</button>
+          </div>
+        </div>
+ 
+        <!-- Step 5: Size -->
+        <div class="build-step" style="animation-delay:0.25s">
+          <h3><span class="step-num">5</span> Choose a Size</h3>
+          <div class="option-grid" id="size">
+            <button class="option-btn" data-val="Small (8oz)" data-price="4.00">Small — $4.00</button>
+            <button class="option-btn" data-val="Medium (12oz)" data-price="5.00">Medium — $5.00</button>
+            <button class="option-btn" data-val="Large (16oz)" data-price="5.75">Large — $5.75</button>
+          </div>
+        </div>
+ 
+      </div>
+ 
+      <!-- Summary -->
+      <div class="build-summary" id="buildSummary">
+        <h3>Your Drink</h3>
+        <div class="summary-line"><span>Base</span><span id="s-base">—</span></div>
+        <div class="summary-line"><span>Milk</span><span id="s-milk">—</span></div>
+        <div class="summary-line"><span>Flavor</span><span id="s-flavor">—</span></div>
+        <div class="summary-line"><span>Temperature</span><span id="s-temp">—</span></div>
+        <div class="summary-line"><span>Size</span><span id="s-size">—</span></div>
+        <div class="summary-line" style="border:none;margin-top:0.5rem;font-size:1rem;">
+          <span style="color:var(--color-cream);font-weight:700;">Estimated Total</span>
+          <span id="s-total" style="color:var(--color-green-light);font-size:1.1rem;font-weight:700;">$0.00</span>
+        </div>
+        <div class="build-cta">
+          <button class="btn" onclick="orderDrink()" style="width:100%;">Place Order</button>
+        </div>
+        <p id="orderMsg" style="display:none;text-align:center;margin-top:1rem;color:var(--color-green-light);font-weight:600;">
+          ✅ Order placed! Your drink will be ready in 5 minutes.
+        </p>
+      </div>
+    </div>
+  </main>
+ 
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo"><span class="logo-icon">☕</span><span class="logo-text">Haven Brew</span></div>
+      <div class="footer-center"><p class="footer-name">Haven Brew Cafe</p><p class="footer-slogan"><em>Simple drinks, made for comfort.</em></p></div>
+      <div class="footer-socials"><span>Socials</span><div class="social-links"><a href="#">IG</a><a href="#">TT</a><a href="#">FB</a></div></div>
+    </div>
+    <p class="footer-copy">&copy; 2026 Haven Brew Cafe. All rights reserved.</p>
+  </footer>
+ 
+  <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+ 
+  <!-- Window Size Widget -->
+  <div class="ws-widget"><div class="ws-header"><span class="ws-title">Window Size</span><span class="ws-live-dot"></span><button class="ws-toggle-btn" id="wsToggleBtn">−</button></div><div class="ws-body" id="wsBody"><div class="ws-dims"><div class="ws-dim-box"><span class="ws-dim-label">W</span><span class="ws-dim-val" id="wsWidth">—</span></div><div class="ws-dim-sep">×</div><div class="ws-dim-box"><span class="ws-dim-label">H</span><span class="ws-dim-val" id="wsHeight">—</span></div></div><div class="ws-unit-display" id="wsUnitDisplay"></div><div class="ws-unit-row"><button class="ws-unit-btn active" data-unit="px">px</button><button class="ws-unit-btn" data-unit="em">em</button><button class="ws-unit-btn" data-unit="rem">rem</button><button class="ws-unit-btn" data-unit="%">%</button></div><div class="ws-raw" id="wsRaw"></div></div></div>
+ 
+  <script>
+    // Window Size Widget
+    const BASE_FONT_PX=16,SCREEN_W=window.screen.width||1920,SCREEN_H=window.screen.height||1080;
+    let currentUnit='px',collapsed=false;
+    function getRawSize(){return{w:document.documentElement.clientWidth,h:document.documentElement.clientHeight};}
+    function convert(px,dim){if(currentUnit==='px')return{value:String(px),suffix:'px',formula:''};if(currentUnit==='em'||currentUnit==='rem')return{value:(px/BASE_FONT_PX).toFixed(2),suffix:currentUnit,formula:`(${px}px ÷ ${BASE_FONT_PX}px)`};const base=dim==='w'?SCREEN_W:SCREEN_H;return{value:((px/base)*100).toFixed(1),suffix:'%',formula:`(of ${base}px screen)`};}
+    function updateDisplay(){const{w,h}=getRawSize(),cw=convert(w,'w'),ch=convert(h,'h');document.getElementById('wsWidth').textContent=cw.value;document.getElementById('wsHeight').textContent=ch.value;document.getElementById('wsUnitDisplay').textContent=cw.suffix;document.getElementById('wsRaw').textContent=currentUnit!=='px'?`raw: ${w} × ${h} px  ${cw.formula}`:''}
+    window.addEventListener('resize',updateDisplay);
+    document.querySelectorAll('.ws-unit-btn').forEach(btn=>btn.addEventListener('click',()=>{currentUnit=btn.dataset.unit;document.querySelectorAll('.ws-unit-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');updateDisplay();}));
+    document.getElementById('wsToggleBtn').addEventListener('click',function(){collapsed=!collapsed;document.getElementById('wsBody').style.display=collapsed?'none':'block';this.textContent=collapsed?'+':'−';});
+    updateDisplay();
+ 
+    // Back to Top
+    const btt=document.getElementById('backToTop');
+    window.addEventListener('scroll',()=>btt.classList.toggle('visible',window.scrollY>400));
+    btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+ 
+    // Drink Builder
+    const selections = { base: null, milk: null, flavor: null, temp: null, size: null };
+    const prices     = { base: 0, milk: 0, flavor: 0, temp: 0, size: 0 };
+    const sEls = {
+      base: document.getElementById('s-base'), milk: document.getElementById('s-milk'),
+      flavor: document.getElementById('s-flavor'), temp: document.getElementById('s-temp'),
+      size: document.getElementById('s-size'), total: document.getElementById('s-total')
+    };
+ 
+    function updateSummary() {
+      Object.keys(selections).forEach(k => { if (sEls[k]) sEls[k].textContent = selections[k] || '—'; });
+      const total = Object.values(prices).reduce((a,b) => a+b, 0);
+      sEls.total.textContent = `$${total.toFixed(2)}`;
+    }
+ 
+    ['base','milk','flavor','temp','size'].forEach(group => {
+      document.getElementById(group).addEventListener('click', function(e) {
+        const btn = e.target.closest('.option-btn');
+        if (!btn) return;
+        this.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selections[group] = btn.dataset.val;
+        prices[group] = parseFloat(btn.dataset.price) || 0;
+        updateSummary();
+        document.getElementById('orderMsg').style.display = 'none';
+      });
+    });
+ 
+    function orderDrink() {
+      const missing = Object.keys(selections).filter(k => !selections[k]);
+      if (missing.length > 0) { alert('Please complete all steps before ordering!'); return; }
+      // Save to localStorage
+      const order = { ...selections, total: Object.values(prices).reduce((a,b)=>a+b,0), time: new Date().toLocaleTimeString() };
+      localStorage.setItem('havenBrewLastOrder', JSON.stringify(order));
+      document.getElementById('orderMsg').style.display = 'block';
+    }
+ 
+    updateSummary();
+  </script>
+</body>
+</html>

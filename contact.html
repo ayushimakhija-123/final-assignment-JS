@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven Brew Cafe — Contact</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <a href="index.html" style="display:flex;align-items:center;gap:0.5rem;text-decoration:none;">
+          <span class="logo-icon">☕</span>
+          <span class="logo-text">Haven Brew</span>
+        </a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" onclick="this.classList.toggle('open'); document.querySelector('nav').classList.toggle('open');">
+        <span></span><span></span><span></span>
+      </button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="build.html">Build Your Drink</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+ 
+  <main>
+    <div class="page-banner">
+      <h1>Get In Touch</h1>
+      <p>We'd love to hear from you</p>
+    </div>
+ 
+    <div class="contact-wrap">
+ 
+      <!-- Info side -->
+      <div class="contact-info">
+        <h2>Visit Us</h2>
+ 
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <h4>Address</h4>
+            <p>42 Maple Street, Suite 1A<br />Portland, Oregon 97201</p>
+          </div>
+        </div>
+ 
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <h4>Phone</h4>
+            <p>(503) 555-0198</p>
+          </div>
+        </div>
+ 
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">
+            <h4>Email</h4>
+            <p>hello@havenbrew.cafe</p>
+          </div>
+        </div>
+ 
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div class="contact-detail-text">
+            <h4>Hours</h4>
+          </div>
+        </div>
+        <table class="hours-table">
+          <tr><td>Monday – Friday</td><td>7:00 AM – 8:00 PM</td></tr>
+          <tr><td>Saturday</td><td>8:00 AM – 9:00 PM</td></tr>
+          <tr><td>Sunday</td><td>9:00 AM – 6:00 PM</td></tr>
+          <tr><td>Holidays</td><td>10:00 AM – 5:00 PM</td></tr>
+        </table>
+ 
+        <!-- Live Clock -->
+        <div style="margin-top:2rem;background:var(--color-brown-dark);border-radius:var(--radius);padding:1.5rem;color:var(--color-cream);text-align:center;">
+          <p style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-brown-light);margin-bottom:0.4rem;">Current Time</p>
+          <p id="liveClock" style="font-family:var(--font-display);font-size:2.2rem;color:var(--color-cream);letter-spacing:0.04em;">--:--:--</p>
+          <p id="liveDate" style="font-size:0.82rem;color:var(--color-brown-light);margin-top:0.3rem;"></p>
+          <p id="openStatus" style="margin-top:0.75rem;font-size:0.85rem;font-weight:600;"></p>
+        </div>
+      </div>
+ 
+      <!-- Form side -->
+      <div class="contact-form-wrap">
+        <h2>Send a Message</h2>
+ 
+        <div id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" placeholder="Maya" />
+              <p class="form-error" id="err-firstName">Please enter your first name.</p>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" placeholder="Chen" />
+              <p class="form-error" id="err-lastName">Please enter your last name.</p>
+            </div>
+          </div>
+ 
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="you@example.com" />
+            <p class="form-error" id="err-email">Please enter a valid email address.</p>
+          </div>
+ 
+          <div class="form-group">
+            <label for="phone">Phone Number (optional)</label>
+            <input type="tel" id="phone" placeholder="(503) 555-0100" />
+          </div>
+ 
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <select id="subject">
+              <option value="">— Select a topic —</option>
+              <option value="general">General Inquiry</option>
+              <option value="booking">Private Space Booking</option>
+              <option value="catering">Catering &amp; Events</option>
+              <option value="feedback">Feedback</option>
+              <option value="other">Other</option>
+            </select>
+            <p class="form-error" id="err-subject">Please select a subject.</p>
+          </div>
+ 
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" placeholder="Tell us what's on your mind…"></textarea>
+            <p class="form-error" id="err-message">Please enter a message (at least 10 characters).</p>
+          </div>
+ 
+          <button class="btn btn-full" onclick="submitForm()">Send Message</button>
+          <div class="form-success" id="formSuccess">
+            ✅ Thanks for reaching out! We'll get back to you within 24 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+ 
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo"><span class="logo-icon">☕</span><span class="logo-text">Haven Brew</span></div>
+      <div class="footer-center"><p class="footer-name">Haven Brew Cafe</p><p class="footer-slogan"><em>Simple drinks, made for comfort.</em></p></div>
+      <div class="footer-socials"><span>Socials</span><div class="social-links"><a href="#">IG</a><a href="#">TT</a><a href="#">FB</a></div></div>
+    </div>
+    <p class="footer-copy">&copy; 2026 Haven Brew Cafe. All rights reserved.</p>
+  </footer>
+ 
+  <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+ 
+  <!-- Window Size Widget -->
+  <div class="ws-widget"><div class="ws-header"><span class="ws-title">Window Size</span><span class="ws-live-dot"></span><button class="ws-toggle-btn" id="wsToggleBtn">−</button></div><div class="ws-body" id="wsBody"><div class="ws-dims"><div class="ws-dim-box"><span class="ws-dim-label">W</span><span class="ws-dim-val" id="wsWidth">—</span></div><div class="ws-dim-sep">×</div><div class="ws-dim-box"><span class="ws-dim-label">H</span><span class="ws-dim-val" id="wsHeight">—</span></div></div><div class="ws-unit-display" id="wsUnitDisplay"></div><div class="ws-unit-row"><button class="ws-unit-btn active" data-unit="px">px</button><button class="ws-unit-btn" data-unit="em">em</button><button class="ws-unit-btn" data-unit="rem">rem</button><button class="ws-unit-btn" data-unit="%">%</button></div><div class="ws-raw" id="wsRaw"></div></div></div>
+ 
+  <script>
+    const BASE_FONT_PX=16,SCREEN_W=window.screen.width||1920,SCREEN_H=window.screen.height||1080;
+    let currentUnit='px',collapsed=false;
+    function getRawSize(){return{w:document.documentElement.clientWidth,h:document.documentElement.clientHeight};}
+    function convert(px,dim){if(currentUnit==='px')return{value:String(px),suffix:'px',formula:''};if(currentUnit==='em'||currentUnit==='rem')return{value:(px/BASE_FONT_PX).toFixed(2),suffix:currentUnit,formula:`(${px}px ÷ ${BASE_FONT_PX}px)`};const base=dim==='w'?SCREEN_W:SCREEN_H;return{value:((px/base)*100).toFixed(1),suffix:'%',formula:`(of ${base}px screen)`};}
+    function updateDisplay(){const{w,h}=getRawSize(),cw=convert(w,'w'),ch=convert(h,'h');document.getElementById('wsWidth').textContent=cw.value;document.getElementById('wsHeight').textContent=ch.value;document.getElementById('wsUnitDisplay').textContent=cw.suffix;document.getElementById('wsRaw').textContent=currentUnit!=='px'?`raw: ${w} × ${h} px  ${cw.formula}`:''}
+    window.addEventListener('resize',updateDisplay);
+    document.querySelectorAll('.ws-unit-btn').forEach(btn=>btn.addEventListener('click',()=>{currentUnit=btn.dataset.unit;document.querySelectorAll('.ws-unit-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');updateDisplay();}));
+    document.getElementById('wsToggleBtn').addEventListener('click',function(){collapsed=!collapsed;document.getElementById('wsBody').style.display=collapsed?'none':'block';this.textContent=collapsed?'+':'−';});
+    updateDisplay();
+ 
+    // Back to Top
+    const btt=document.getElementById('backToTop');
+    window.addEventListener('scroll',()=>btt.classList.toggle('visible',window.scrollY>400));
+    btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+ 
+    // Live Clock
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2,'0');
+      const m = String(now.getMinutes()).padStart(2,'0');
+      const s = String(now.getSeconds()).padStart(2,'0');
+      document.getElementById('liveClock').textContent = `${h}:${m}:${s}`;
+      const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      document.getElementById('liveDate').textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+      // Open/closed status based on hours
+      const day = now.getDay();
+      const hour = now.getHours();
+      let open = false;
+      if (day >= 1 && day <= 5) open = hour >= 7 && hour < 20;
+      else if (day === 6) open = hour >= 8 && hour < 21;
+      else open = hour >= 9 && hour < 18;
+      const statusEl = document.getElementById('openStatus');
+      statusEl.textContent = open ? '🟢 We are open right now!' : '🔴 Currently closed';
+      statusEl.style.color = open ? 'var(--color-green-light)' : '#e07070';
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+ 
+    // Form Validation
+    function validateField(id, condition) {
+      const errEl = document.getElementById('err-' + id);
+      if (!errEl) return condition;
+      if (!condition) { errEl.classList.add('visible'); return false; }
+      errEl.classList.remove('visible'); return true;
+    }
+    function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+ 
+    function submitForm() {
+      const fn = document.getElementById('firstName').value.trim();
+      const ln = document.getElementById('lastName').value.trim();
+      const em = document.getElementById('email').value.trim();
+      const su = document.getElementById('subject').value;
+      const ms = document.getElementById('message').value.trim();
+ 
+      const ok = [
+        validateField('firstName', fn.length > 0),
+        validateField('lastName',  ln.length > 0),
+        validateField('email',     isValidEmail(em)),
+        validateField('subject',   su !== ''),
+        validateField('message',   ms.length >= 10),
+      ].every(Boolean);
+ 
+      if (!ok) return;
+      document.getElementById('formSuccess').classList.add('visible');
+      // Save to localStorage
+      localStorage.setItem('havenBrewContact', JSON.stringify({name:`${fn} ${ln}`,email:em,subject:su,time:new Date().toISOString()}));
+    }
+  </script>
+</body>
+</html>
